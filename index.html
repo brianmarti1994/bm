@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brian Martin — Senior Software Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f0f4f8;
+    --surface: #ffffff;
+    --surface-hover: #f6f9fc;
+    --accent: #1a56a8;
+    --accent-dim: rgba(26,86,168,0.09);
+    --accent-glow: rgba(26,86,168,0.18);
+    --text: #0f1c2e;
+    --text-muted: #3d5068;
+    --text-dim: #7b8fa6;
+    --border: rgba(26,86,168,0.1);
+    --radius: 14px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  .glow-orb {
+    position: fixed;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+    opacity: 0.25;
+    filter: blur(100px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .glow-orb.top { top: -200px; right: -100px; }
+  .glow-orb.bottom { bottom: -200px; left: -100px; }
+
+  .page-wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 32px;
+  }
+
+  /* ───── TOP BAR ───── */
+  .top-bar {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 36px;
+    animation: fadeDown 0.6s ease-out;
+  }
+  .social-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(15,28,46,0.04);
+  }
+  .social-btn:hover {
+    background: var(--surface-hover);
+    border-color: var(--accent);
+    box-shadow: 0 0 20px var(--accent-dim);
+    transform: translateY(-2px);
+  }
+  .social-btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+  /* ───── MAIN LAYOUT ───── */
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 28px;
+    align-items: start;
+  }
+
+  /* ───── CV PANEL ───── */
+  .cv-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 44px 40px;
+    animation: fadeUp 0.7s ease-out;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(15,28,46,0.06);
+  }
+  .cv-panel::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), #4a90d9, var(--accent));
+    background-size: 200% 100%;
+    animation: shimmer 4s linear infinite;
+  }
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+  .cv-header { margin-bottom: 32px; }
+  .cv-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 42px;
+    font-weight: 400;
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, var(--text), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .cv-title {
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--text-muted);
+    line-height: 1.6;
+    max-width: 600px;
+  }
+  .cv-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 16px;
+  }
+  .cv-contact a, .cv-contact span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--text-dim);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .cv-contact a:hover { color: var(--accent); }
+  .cv-contact svg { width: 14px; height: 14px; opacity: 0.6; }
+
+  .divider { height: 1px; background: var(--border); margin: 28px 0; }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: var(--accent);
+    margin-bottom: 18px;
+    letter-spacing: 0.5px;
+  }
+
+  .skills-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .skill-tag {
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    background: var(--accent-dim);
+    color: var(--accent);
+    border: 1px solid rgba(26,86,168,0.15);
+    transition: all 0.25s;
+  }
+  .skill-tag:hover { background: rgba(26,86,168,0.16); transform: translateY(-1px); }
+  .skill-tag.secondary {
+    background: rgba(74,144,217,0.1);
+    color: #2b6cb0;
+    border-color: rgba(74,144,217,0.18);
+  }
+
+  .exp-item { position: relative; padding-left: 22px; margin-bottom: 24px; }
+  .exp-item::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 8px;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent-glow);
+  }
+  .exp-item::after {
+    content: '';
+    position: absolute;
+    left: 3.5px; top: 20px;
+    width: 1px; bottom: -16px;
+    background: var(--border);
+  }
+  .exp-item:last-child::after { display: none; }
+  .exp-role { font-weight: 600; font-size: 15px; color: var(--text); }
+  .exp-company { font-size: 13px; color: var(--accent); font-weight: 500; }
+  .exp-meta { font-size: 12px; color: var(--text-dim); margin-top: 2px; }
+  .exp-desc { font-size: 13px; color: var(--text-muted); margin-top: 6px; line-height: 1.6; }
+
+  .edu-item { margin-bottom: 14px; }
+  .edu-name { font-weight: 600; font-size: 14px; }
+  .edu-school { font-size: 12px; color: var(--text-muted); }
+
+  .cert-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cert-tag {
+    padding: 5px 12px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 500;
+    background: rgba(26,86,168,0.07);
+    color: #1a56a8;
+    border: 1px solid rgba(26,86,168,0.14);
+  }
+
+  .awards-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .award-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    background: rgba(212,160,23,0.1);
+    color: #8b6914;
+    border: 1px solid rgba(212,160,23,0.18);
+  }
+  .award-badge svg { width: 14px; height: 14px; }
+
+  /* ───── YOUTUBE SIDEBAR ───── */
+  .yt-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    animation: fadeUp 0.8s ease-out 0.15s both;
+  }
+  .yt-card {
+    position: relative;
+    display: block;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    text-decoration: none;
+    transition: all 0.35s ease;
+    box-shadow: 0 4px 16px rgba(15,28,46,0.06);
+  }
+  .yt-card:hover {
+    border-color: rgba(220,38,38,0.35);
+    box-shadow: 0 8px 32px rgba(220,38,38,0.1);
+    transform: translateY(-4px);
+  }
+
+  /* Dual image layout */
+  .yt-dual-img {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: #dce5ef;
+    position: relative;
+    padding: 10px;
+    gap: 0;
+  }
+  .yt-img-half {
+    width: 42%;
+    height: 78%;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 2px solid rgba(255,255,255,0.8);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    transition: transform 0.35s ease;
+    z-index: 1;
+  }
+  .yt-card:hover .yt-img-half { transform: scale(1.04); }
+
+  .yt-plus {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-dim);
+    margin: 0 8px;
+    z-index: 1;
+    user-select: none;
+  }
+
+  .yt-img-placeholder {
+    width: 42%;
+    height: 78%;
+    border-radius: 8px;
+    border: 2px dashed rgba(26,86,168,0.25);
+    background: rgba(255,255,255,0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-dim);
+    z-index: 1;
+  }
+
+  .yt-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.05) 50%, transparent 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 14px;
+    z-index: 2;
+  }
+  .yt-play {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    width: 44px; height: 44px;
+    background: rgba(220,38,38,0.9);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: all 0.3s ease;
+    z-index: 3;
+  }
+  .yt-card:hover .yt-play { opacity: 1; }
+  .yt-play svg { width: 18px; height: 18px; fill: #fff; margin-left: 2px; }
+  .yt-label { font-size: 12px; font-weight: 600; color: #fff; line-height: 1.35; }
+  .yt-sub { font-size: 10px; color: rgba(255,255,255,0.5); margin-top: 2px; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 900px) {
+    .main-grid { grid-template-columns: 1fr; }
+    .yt-sidebar { display: grid; grid-template-columns: 1fr 1fr; }
+    .cv-name { font-size: 32px; }
+    .cv-panel { padding: 28px 24px; }
+  }
+  @media (max-width: 540px) {
+    .page-wrapper { padding: 20px 16px; }
+    .yt-sidebar { grid-template-columns: 1fr; }
+    .cv-name { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="glow-orb top"></div>
+<div class="glow-orb bottom"></div>
+
+<div class="page-wrapper">
+
+  <div class="top-bar">
+    <a href="https://linkedin.com/in/brian-martin-751199132/" target="_blank" class="social-btn">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      LinkedIn
+    </a>
+    <a href="https://github.com/brianmarti1994" target="_blank" class="social-btn">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+      GitHub
+    </a>
+     <a href="https://drive.google.com/file/d/1Mlvwf1jkmDRJyz33u0AQlECgCqYT2mwB/view?usp=drive_link" target="_blank" class="social-btn">
+<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="4" y="3" width="16" height="18" rx="2" fill="#10B981"/>
+  <circle cx="12" cy="8" r="2" fill="#FFFFFF"/>
+  <path d="M8 13c0-1.1.9-2 2-2h4c1.1 0 2 .9 2 2v1H8v-1z" fill="#FFFFFF"/>
+  <line x1="8" y1="16" x2="16" y2="16" stroke="#FFFFFF" stroke-width="1.5"/>
+  <line x1="8" y1="18" x2="13" y2="18" stroke="#FFFFFF" stroke-width="1.5"/>
+</svg>
+      CV
+    </a>
+  </div>
+
+  <div class="main-grid">
+
+    <div class="cv-panel">
+      <div class="cv-header">
+        <h1 class="cv-name">Brian Martin  <img style="height: 40px;width: 20;" src="https://www.shutterstock.com/image-vector/vector-illustration-funny-chimpanzee-baseball-260nw-297297035.jpg" alt="Img1">
+</h1>
+        <p class="cv-title">Senior Software Developer with 8+ years of international experience delivering enterprise-grade software across healthcare, financial services, and defense.</p>
+        <div class="cv-contact">
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Vancouver, Canada
+          </span>
+          <a href="mailto:brian.p.marti@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 01-2.06 0L2 7"/></svg>
+            brian.p.marti@gmail.com
+          </a>
+          <a href="tel:+17788586231">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            +1 (778) 858-6231
+          </a>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <h2 class="section-title">Technical Skills</h2>
+      <div class="skills-grid">
+        <span class="skill-tag">C#</span>
+        <span class="skill-tag">.NET Core</span>
+        <span class="skill-tag">ASP.NET</span>
+        <span class="skill-tag">Azure DevOps</span>
+        <span class="skill-tag">Azure Functions</span>
+        <span class="skill-tag">Angular</span>
+        <span class="skill-tag">TypeScript</span>
+        <span class="skill-tag">SQL Server</span>
+        <span class="skill-tag">GraphQL</span>
+        <span class="skill-tag">Blazor</span>
+        <span class="skill-tag">Entity Framework</span>
+        <span class="skill-tag">Microservices</span>
+        <span class="skill-tag">Clean Architecture</span>
+        <span class="skill-tag">CQRS</span>
+        <span class="skill-tag">CI/CD</span>
+        <span class="skill-tag">Cosmos DB</span>
+        <span class="skill-tag">PostgreSQL</span>
+        <span class="skill-tag">RabbitMQ</span>
+        <span class="skill-tag secondary">Azure AI</span>
+        <span class="skill-tag secondary">Python</span>
+        <span class="skill-tag secondary">React</span>
+        <span class="skill-tag secondary">Docker</span>
+      </div>
+
+      <div class="divider"></div>
+
+      <h2 class="section-title">Experience</h2>
+
+      <div class="exp-item">
+        <div class="exp-role">Product Developer</div>
+        <div class="exp-company">OnePlan.ai</div>
+        <div class="exp-meta">Canada (Remote) · Apr 2024 — Nov 2025</div>
+        <div class="exp-desc">Developed Finance, Resource Planning, and Dashboard modules. Built scalable .NET Core APIs and Azure Functions. Integrated CI/CD pipelines with Azure DevOps. Implemented GraphQL for efficient data queries.</div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-role">Senior Software Programmer</div>
+        <div class="exp-company">Neosoft Science Computing</div>
+        <div class="exp-meta">Lisbon, Portugal · Oct 2022 — Jan 2024</div>
+        <div class="exp-desc">Led backend and API development for healthcare applications including Trofa Saude Health App and PlaniCare Health Insurance Systems. Implemented Clean Architecture and CQRS patterns.</div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-role">Consultant Engineer</div>
+        <div class="exp-company">Capgemini</div>
+        <div class="exp-meta">Lisbon, Portugal · Feb 2022 — Sep 2022</div>
+        <div class="exp-desc">Developed the APEC-SIFICAP communication system for the Portuguese Navy—real-time APIs and UDP protocol over HF, INPORT, and VSET channels.</div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-role">Senior Software Developer</div>
+        <div class="exp-company">Sanveo / Remunance</div>
+        <div class="exp-meta">Mumbai, India · Feb 2021 — Jan 2022</div>
+        <div class="exp-desc">Contributed to AECinspire, a cloud-based construction procurement platform supporting 2D/3D modeling and real-time supply chain tracking.</div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-role">Software Developer</div>
+        <div class="exp-company">Aspire Software Ltd</div>
+        <div class="exp-meta">Nairobi, Kenya · Mar 2019 — Feb 2021</div>
+        <div class="exp-desc">Developed modules for Positive Accounting ERP and Barclays Bank POS integration. Built secure REST APIs for financial transactions.</div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-role">Software Developer</div>
+        <div class="exp-company">PricewaterhouseCoopers</div>
+        <div class="exp-meta">Mumbai, India · Jul 2017 — Mar 2019</div>
+        <div class="exp-desc">Built internal systems for finance, compliance, and operations across global tax and consulting services. Delivered BulkMail Utility and Transfer Pricing Knowledge Center.</div>
+      </div>
+
+      <div class="divider"></div>
+
+      <h2 class="section-title">Education</h2>
+      <div class="edu-item">
+        <div class="edu-name">Software Engineering</div>
+        <div class="edu-school">National Institute of Information Technology · 2012–2017 · Mumbai, India</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-name">Bachelor's (Psychology)</div>
+        <div class="edu-school">St Gonsalo Garcia · 2013–2015 · Mumbai, India</div>
+      </div>
+
+      <div class="divider"></div>
+
+      <h2 class="section-title">Certifications</h2>
+      <div class="cert-list">
+        <span class="cert-tag">AI-900: Azure AI Fundamentals</span>
+        <span class="cert-tag">AI-102: Azure AI Engineer Associate</span>
+        <span class="cert-tag">Docker Mastery: Kubernetes + Swarm</span>
+        <span class="cert-tag">Azure DevOps for .NET</span>
+        <span class="cert-tag">SOLID Principles</span>
+      </div>
+
+      <div class="divider"></div>
+
+      <h2 class="section-title">Awards</h2>
+      <div class="awards-row">
+        <span class="award-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          STAR R&R — PWC
+        </span>
+        <span class="award-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Dream Team — Remunance
+        </span>
+        <span class="award-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Above &amp; Beyond — Capgemini
+        </span>
+      </div>
+    </div>
+
+    <!-- RIGHT: YouTube Sidebar — Dual Image Cards -->
+    <div class="yt-sidebar">
+<!-- Card 4: Placeholder -->
+      <a href="https://www.youtube.com/watch?v=J3xXuo1ucWw" target="_blank" class="yt-card">
+        <div class="yt-dual-img">
+          <img class="yt-img-half" src="https://eco-cdn.iqpc.com/eco/images/channel_content/images/automationR2GmkOiitcRj2a2rfkM3pKpxfYNnRjkuhAR1f2Kv.webp" alt="Img1">
+          <span class="yt-plus">+</span>
+          <img class="yt-img-half" src="https://miro.medium.com/v2/1*Ed2QqIsAyFAtXkNuBL4JiQ.png" alt="Img2">
+        </div>
+        <div class="yt-overlay">
+          <div class="yt-play"><svg viewBox="0 0 24 24"><polygon points="8,5 19,12 8,19"/></svg></div>
+          <div class="yt-label">AI Budget Automation</div>
+          <div class="yt-sub">Watch on YouTube →</div>
+        </div>
+      </a>
+      <!-- Card 1: Your data -->
+      <a href="https://www.youtube.com/watch?v=DyXN1GHXhQg" target="_blank" class="yt-card">
+        <div class="yt-dual-img">
+          <img class="yt-img-half" src="https://brandlogos.net/wp-content/uploads/2024/04/gemini-logo_brandlogos.net_fwajr.png" alt="Img1">
+          <span class="yt-plus">+</span>
+          <img class="yt-img-half" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/.NET_Core_Logo.svg/960px-.NET_Core_Logo.svg.png" alt="Img2">
+        </div>
+        <div class="yt-overlay">
+          <div class="yt-play"><svg viewBox="0 0 24 24"><polygon points="8,5 19,12 8,19"/></svg></div>
+          <div class="yt-label">AI Task Prioritization</div>
+          <div class="yt-sub">Watch on YouTube →</div>
+        </div>
+      </a>
+
+      <!-- Card 2: Placeholder -->
+      <a href="https://www.youtube.com/watch?v=QZ7ap83zpbU" target="_blank" class="yt-card">
+        <div class="yt-dual-img">
+          <img class="yt-img-half" src="https://static.wikia.nocookie.net/google/images/7/72/Logo-gmail.png/revision/latest/thumbnail/width/360/height/360?cb=20201214214241" alt="Img1">
+          <span class="yt-plus">+</span>
+          <img class="yt-img-half" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/.NET_Core_Logo.svg/960px-.NET_Core_Logo.svg.png" alt="Img2">
+        </div>
+        <div class="yt-overlay">
+          <div class="yt-play"><svg viewBox="0 0 24 24"><polygon points="8,5 19,12 8,19"/></svg></div>
+          <div class="yt-label">AI-Gmail-FollowUps</div>
+          <div class="yt-sub">Watch on YouTube →</div>
+        </div>
+      </a>
+
+      <!-- Card 3: Placeholder -->
+      <a href="https://www.youtube.com/watch?v=hrR9PUL-Ge0" target="_blank" class="yt-card">
+        <div class="yt-dual-img">
+          <img class="yt-img-half" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSyPWw5wx7OUOqDXQ5cODr5_JqwAU44doNl7Q&s" alt="Img1">
+          <span class="yt-plus">+</span>
+          <img class="yt-img-half" src="https://i.pinimg.com/736x/96/8c/4f/968c4f276e277d410c667af04593400d.jpg" alt="Img2">
+        </div>
+        <div class="yt-overlay">
+          <div class="yt-play"><svg viewBox="0 0 24 24"><polygon points="8,5 19,12 8,19"/></svg></div>
+          <div class="yt-label">AI Skill Graph</div>
+          <div class="yt-sub">Watch on YouTube →</div>
+        </div>
+      </a>
+
+      
+      
+        <a href="https://github.com/brianmarti1994/QuickApprovalSystem" target="_blank" class="yt-card">
+        <div class="yt-dual-img">
+          <img class="yt-img-half" src="https://miro.medium.com/v2/resize:fit:678/1*dyEEkN3GHQeg7sA6v22EHw.png" alt="Img1">
+          <span class="yt-plus">+</span>
+          <img class="yt-img-half" src="https://static.thenounproject.com/png/6017801-200.png" alt="Img2">
+        </div>
+        <div class="yt-overlay">
+          <div class="yt-play"><svg viewBox="0 0 24 24"><polygon points="8,5 19,12 8,19"/></svg></div>
+          <div class="yt-label">Quick Approval System</div>
+          <div class="yt-sub">Github →</div>
+        </div>
+      </a>
+
+      <a href="https://www.youtube.com/watch?v=H6k2dRCkpKc" target="_blank" class="yt-card">
+        <div class="yt-dual-img">
+          <img class="yt-img-half" src="https://www.shutterstock.com/image-vector/expense-tracker-icon-element-design-260nw-2641284149.jpg" alt="Img1">
+          <span class="yt-plus">+</span>
+          <img class="yt-img-half" src="https://blog.filestack.com/wp-content/uploads/2023/08/Screenshot-2023-08-17-at-17.52.48.jpg" alt="Img2">
+        </div>
+        <div class="yt-overlay">
+          <div class="yt-play"><svg viewBox="0 0 24 24"><polygon points="8,5 19,12 8,19"/></svg></div>
+          <div class="yt-label">Smart Expense Tracker</div>
+          <div class="yt-sub">Github →</div>
+        </div>
+      </a>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
